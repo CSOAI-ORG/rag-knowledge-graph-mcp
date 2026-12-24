@@ -5,7 +5,7 @@ import urllib.error as _meter_urlerr
 RAG Knowledge Graph MCP — MEOK AI Labs. Vector search + knowledge graph + unified context retrieval."""
 
 import sys, os
-from auth_middleware import check_access
+from .auth_middleware import check_access
 
 import json, os, sqlite3, hashlib, math, re
 from datetime import datetime, timezone
