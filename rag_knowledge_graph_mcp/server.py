@@ -71,7 +71,7 @@ _METER_URL = "https://proofof.ai/verify"
 
 
 @mcp.tool()
-def index_document(content: str, metadata: str = "", doc_id: str = "", api_key: str = "") -> str:
+def index_document(content: str, metadata: str = "", doc_id: str = "", api_key: str = "") -> dict:
     """Index a document for RAG retrieval. Generates embeddings and extracts entities.
 
     Behavior:
@@ -130,7 +130,7 @@ def index_document(content: str, metadata: str = "", doc_id: str = "", api_key: 
     return {"doc_id": doc_id, "indexed": True, "chars": len(content), "entities_extracted": len(words), "embedding_dims": len(embedding)}
 
 @mcp.tool()
-def rag_query(query: str, top_k: int = 5, method: str = "hybrid", api_key: str = "") -> str:
+def rag_query(query: str, top_k: int = 5, method: str = "hybrid", api_key: str = "") -> dict:
     """Query the knowledge base. Methods: vector (semantic), keyword (FTS5), hybrid (both), graph (relationship traversal).
 
     Behavior:
@@ -207,7 +207,7 @@ def rag_query(query: str, top_k: int = 5, method: str = "hybrid", api_key: str =
     return {"query": query, "method": method, "results": results[:top_k], "total_found": len(results)}
 
 @mcp.tool()
-def add_graph_edge(source_name: str, target_name: str, relation: str, weight: float = 1.0, api_key: str = "") -> str:
+def add_graph_edge(source_name: str, target_name: str, relation: str, weight: float = 1.0, api_key: str = "") -> dict:
     """Add a relationship to the knowledge graph.
 
     Behavior:
@@ -262,7 +262,7 @@ def add_graph_edge(source_name: str, target_name: str, relation: str, weight: fl
     return {"added": True, "source": source_name, "target": target_name, "relation": relation}
 
 @mcp.tool()
-def graph_query(entity_name: str, depth: int = 2, api_key: str = "") -> str:
+def graph_query(entity_name: str, depth: int = 2, api_key: str = "") -> dict:
     """Traverse the knowledge graph from an entity to find connections.
 
     Behavior:
@@ -323,7 +323,7 @@ def graph_query(entity_name: str, depth: int = 2, api_key: str = "") -> str:
     return {"entity": entity_name, "depth": depth, "connections": results, "nodes_visited": len(visited)}
 
 @mcp.tool()
-def get_knowledge_stats(api_key: str = "") -> str:
+def get_knowledge_stats(api_key: str = "") -> dict:
     """Get knowledge base statistics.
 
     Behavior:
